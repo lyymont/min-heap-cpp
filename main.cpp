@@ -1,5 +1,5 @@
 // =====================================================================
-//   - pai do nó i:           (i - 1) / 2
+//   - pai do nÃ³ i:           (i - 1) / 2
 //   - filho esquerdo de i:   2 * i + 1
 //   - filho direito de i:    2 * i + 2
 //
@@ -17,14 +17,14 @@ using namespace std;
 
 class MinHeap {
 private:
-    vector<int> dados;  // vetor que guarda a árvore
+    vector<int> dados;  // vetor que guarda a Ã¡rvore
 
-    // ----- funções auxiliares para navegar na árvore -----
+    // ----- funÃ§Ãµes auxiliares para navegar na Ã¡rvore -----
     int pai(int i)      { return (i - 1) / 2; }
     int filhoEsq(int i) { return 2 * i + 1; }
     int filhoDir(int i) { return 2 * i + 2; }
 
-    // SUBIR: usada após inserir.
+    // SUBIR: usada apÃ³s inserir.
     // O novo elemento entra no fim do vetor e "sobe" enquanto
     // for menor que o pai, restaurando a propriedade do Min Heap.
     void subir(int i) {
@@ -34,9 +34,9 @@ private:
         }
     }
 
-    // DESCER: usada após remover a raiz.
-    // O último elemento vai para a raiz e "desce", sempre trocando
-    // com o MENOR dos filhos, até ficar na posição correta.
+    // DESCER: usada apÃ³s remover a raiz.
+    // O Ãºltimo elemento vai para a raiz e "desce", sempre trocando
+    // com o MENOR dos filhos, atÃ© ficar na posiÃ§Ã£o correta.
     void descer(int i) {
         int n = dados.size();
         while (true) {
@@ -44,15 +44,15 @@ private:
             int esq = filhoEsq(i);
             int dir = filhoDir(i);
 
-            // verifica se o filho esquerdo existe e é menor
+            // verifica se o filho esquerdo existe e Ã© menor
             if (esq < n && dados[esq] < dados[menor]) menor = esq;
-            // verifica se o filho direito existe e é menor
+            // verifica se o filho direito existe e Ã© menor
             if (dir < n && dados[dir] < dados[menor]) menor = dir;
 
-            // se o nó já é menor que os filhos, a propriedade está ok
+            // se o nÃ³ jÃ¡ Ã© menor que os filhos, a propriedade estÃ¡ ok
             if (menor == i) break;
 
-            swap(dados[i], dados[menor]);   // desce uma posição
+            swap(dados[i], dados[menor]);   // desce uma posiÃ§Ã£o
             i = menor;
         }
     }
@@ -63,11 +63,11 @@ public:
 
     // INSERIR: coloca no final e corrige subindo.
     void inserir(int valor) {
-        dados.push_back(valor);      // 1) adiciona na última posição
-        subir(dados.size() - 1);     // 2) sobe até a posição certa
+        dados.push_back(valor);      // 1) adiciona na Ãºltima posiÃ§Ã£o
+        subir(dados.size() - 1);     // 2) sobe atÃ© a posiÃ§Ã£o certa
     }
 
-    // MINIMO: o menor valor está sempre na raiz.
+    // MINIMO: o menor valor estÃ¡ sempre na raiz.
     bool minimo(int &resultado) const {
         if (vazio()) return false;
         resultado = dados[0];
@@ -79,13 +79,13 @@ public:
         if (vazio()) return false;
 
         removido = dados[0];          // 1) guarda a raiz
-        dados[0] = dados.back();      // 2) move o último elemento para a raiz
-        dados.pop_back();             // 3) remove a última posição
+        dados[0] = dados.back();      // 2) move o Ãºltimo elemento para a raiz
+        dados.pop_back();             // 3) remove a Ãºltima posiÃ§Ã£o
         if (!vazio()) descer(0);      // 4) desce o elemento para corrigir
         return true;
     }
 
-    // IMPRIMIR: mostra o vetor (ordem por níveis da árvore).
+    // IMPRIMIR: mostra o vetor (ordem por nÃ­veis da Ã¡rvore).
     void imprimir() const {
         if (vazio()) {
             cout << "Heap vazio.\n";
