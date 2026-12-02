@@ -1,14 +1,3 @@
-// =====================================================================
-//   - pai do nó i:           (i - 1) / 2
-//   - filho esquerdo de i:   2 * i + 1
-//   - filho direito de i:    2 * i + 2
-//
-// Complexidade:
-//   inserir      -> O(log n)
-//   removerMin   -> O(log n)
-//   minimo       -> O(1)
-// =====================================================================
-
 #include <iostream>
 #include <vector>
 #include <utility>   // swap
