@@ -63,6 +63,4 @@ O heap não é um vetor ordenado. A regra é só que cada pai seja menor que seu
 ```
 
 ## Autor
-Lucyellen Oliveira Monteiro - UESPI CAMPUS DRa.JOSEFINA DEMES
-
-Seu Nome - Universidade Estadual do Piauí (UESPI)
+Lucyellen Oliveira Monteiro - Universidade Estadual do Piauí (UESPI) - Campus Dra.Josefina Demes
